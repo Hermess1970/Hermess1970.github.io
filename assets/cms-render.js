@@ -362,8 +362,26 @@
     const fit = meta.fit || (meta.orient === "landscape" ? "contain" : "");
     const cls = ["cover-stage", meta.orient ? "orient-" + meta.orient : "", fit ? "fit-" + fit : ""].filter(Boolean).join(" ");
     const pos = book.coverFocus ? ` style="object-position:${imageFocus(book.coverFocus)}"` : "";
-    return `<div class="${cls}">${book.cover ? `<img class="smart-img" src="${asset(book.cover)}" alt="Copertina di ${esc(book.title)}" loading="lazy" decoding="async"${meta.dim}${pos}${meta.orient ? ` data-orient="${esc(meta.orient)}"` : ""}>` : ""}
+    const alt = book.coverAlt || ("Copertina di " + (book.title || ""));
+    return `<div class="${cls}">${book.cover ? `<img class="smart-img" src="${asset(book.cover)}" alt="${esc(alt)}" loading="lazy" decoding="async"${meta.dim}${pos}${meta.orient ? ` data-orient="${esc(meta.orient)}"` : ""}>` : ""}
         ${book.coverNote ? `<span class="stage-note">${esc(book.coverNote)}</span>` : ""}</div>`;
+  }
+  function coverEditions(book) {
+    if (!book || !book.coverHardcover) return coverStage(book);
+    const soft = coverStage(Object.assign({}, book, {
+      coverAlt: "Copertina flessibile di " + (book.title || ""),
+      coverNote: "",
+    }));
+    const hard = coverStage(Object.assign({}, book, {
+      cover: book.coverHardcover,
+      coverWidth: book.coverHardcoverWidth,
+      coverHeight: book.coverHardcoverHeight,
+      coverOrient: book.coverHardcoverOrient || "portrait",
+      coverFocus: book.coverHardcoverFocus || book.coverFocus,
+      coverNote: "",
+      coverAlt: "Copertina rigida di " + (book.title || ""),
+    }));
+    return `<div class="cover-editions"><figure>${soft}<figcaption>Copertina flessibile</figcaption></figure><figure>${hard}<figcaption>Copertina rigida</figcaption></figure></div>`;
   }
   function bookPromo(book) {
     if (!book || !book.promoImage) return "";
@@ -674,7 +692,7 @@
       <span>Vai al libro ↗<span class="sr-only"> (nuova scheda)</span></span></a>`)).join("");
     if (!book) return `<div class="container"><div class="purchase-list">${list}</div></div>`;
     return `<div class="container purchase-block" id="${esc(buyAnchor(book))}"><div class="detail-grid">
-      ${coverStage(book)}
+      ${coverEditions(book)}
       <div class="detail-copy">
         <div class="eyebrow">${esc(book.statusLabel || "Disponibile")}</div>
         <h2 style="margin-top:15px">${esc(book.title)}</h2>
@@ -850,7 +868,7 @@
     </div>`;
     if (book.status === "published") {
       return heading + `<div class="container"><div class="detail-grid">
-        ${coverStage(book)}
+        ${coverEditions(book)}
         <div class="detail-copy">
           ${book.heading ? `<h2>${rich(book.heading)}</h2>` : ""}
           ${paras(book.body || "")}

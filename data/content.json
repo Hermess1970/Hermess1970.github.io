@@ -152,6 +152,10 @@
       "coverWidth": "1692",
       "coverHeight": "2400",
       "coverOrient": "portrait",
+      "coverHardcover": "assets/uploads/CINQUANTACINQUE-GIORNI-RIGIDA.jpg",
+      "coverHardcoverWidth": "1553",
+      "coverHardcoverHeight": "2400",
+      "coverHardcoverOrient": "portrait",
       "subtitle": "Il sequestro Moro visto da chi “non c’entrava”"
     },
     {
@@ -550,9 +554,18 @@
       "id": "r-cover-cinquantacinque-giorni",
       "group": "immagini",
       "groupTitle": "Il libro in immagine.",
-      "title": "Copertina di Cinquantacinque giorni",
-      "description": "Copertina dell’edizione 2026.\nJPG · 1692 × 2400 px",
+      "title": "Copertina flessibile di Cinquantacinque giorni",
+      "description": "Copertina dell’edizione in brossura, 2026.\nJPG · 1692 × 2400 px",
       "href": "assets/uploads/CINQUANTACINQUE-GIORNI.jpg",
+      "download": true
+    },
+    {
+      "id": "r-cover-cinquantacinque-giorni-rigida",
+      "group": "immagini",
+      "groupTitle": "Il libro in immagine.",
+      "title": "Copertina rigida di Cinquantacinque giorni",
+      "description": "Copertina dell’edizione cartonata, 2026.\nJPG · 1553 × 2400 px",
+      "href": "assets/uploads/CINQUANTACINQUE-GIORNI-RIGIDA.jpg",
       "download": true
     },
     {
@@ -888,8 +901,13 @@
             "items": [
               {
                 "src": "assets/uploads/CINQUANTACINQUE-GIORNI.jpg",
-                "alt": "Copertina di Cinquantacinque giorni",
-                "caption": "Cinquantacinque giorni"
+                "alt": "Copertina flessibile di Cinquantacinque giorni",
+                "caption": "Cinquantacinque giorni, flessibile"
+              },
+              {
+                "src": "assets/uploads/CINQUANTACINQUE-GIORNI-RIGIDA.jpg",
+                "alt": "Copertina rigida di Cinquantacinque giorni",
+                "caption": "Cinquantacinque giorni, rigida"
               },
               {
                 "src": "assets/uploads/cento-nomi-promo.jpg",

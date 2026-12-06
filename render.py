@@ -265,13 +265,37 @@ class PublicRenderer:
         img = ""
         if book.get("cover"):
             orient_attr = f' data-orient="{esc(meta["orient"])}"' if meta["orient"] else ""
+            alt = book.get("coverAlt") or ("Copertina di " + str(book.get("title") or ""))
             img = (
                 f'<img class="smart-img" src="{self.asset(book.get("cover"))}" '
-                f'alt="Copertina di {esc(book.get("title"))}" loading="lazy" decoding="async"'
+                f'alt="{esc(alt)}" loading="lazy" decoding="async"'
                 f'{meta["dim"]}{pos}{orient_attr}>'
             )
         note = f'<span class="stage-note">{esc(book.get("coverNote"))}</span>' if book.get("coverNote") else ""
         return f'<div class="{cls}">{img}{note}</div>'
+
+    def cover_editions(self, book: dict | None) -> str:
+        if not book or not book.get("coverHardcover"):
+            return self.cover_stage(book)
+        soft = dict(book)
+        soft["coverAlt"] = "Copertina flessibile di " + str(book.get("title") or "")
+        soft["coverNote"] = ""
+        hard = dict(book)
+        hard.update({
+            "cover": book.get("coverHardcover"),
+            "coverWidth": book.get("coverHardcoverWidth"),
+            "coverHeight": book.get("coverHardcoverHeight"),
+            "coverOrient": book.get("coverHardcoverOrient") or "portrait",
+            "coverFocus": book.get("coverHardcoverFocus") or book.get("coverFocus"),
+            "coverNote": "",
+            "coverAlt": "Copertina rigida di " + str(book.get("title") or ""),
+        })
+        return (
+            '<div class="cover-editions">'
+            f'<figure>{self.cover_stage(soft)}<figcaption>Copertina flessibile</figcaption></figure>'
+            f'<figure>{self.cover_stage(hard)}<figcaption>Copertina rigida</figcaption></figure>'
+            "</div>"
+        )
 
     def book_promo(self, book: dict | None) -> str:
         if not book or not book.get("promoImage"):
@@ -695,7 +719,7 @@ class PublicRenderer:
         note = f'<p class="purchase-note">{esc(d.get("note"))}</p>' if d.get("note") else ""
         return (
             f'<div class="container purchase-block" id="{esc(self.buy_anchor(book))}"><div class="detail-grid">'
-            f"{self.cover_stage(book)}"
+            f"{self.cover_editions(book)}"
             f'<div class="detail-copy">'
             f'<div class="eyebrow">{esc(book.get("statusLabel") or "Disponibile")}</div>'
             f'<h2 style="margin-top:15px">{esc(book.get("title"))}</h2>'
@@ -934,7 +958,7 @@ class PublicRenderer:
             h2 = f'<h2>{rich(book.get("heading"))}</h2>' if book.get("heading") else ""
             return (
                 f'{heading}<div class="container"><div class="detail-grid">'
-                f'{self.cover_stage(book)}<div class="detail-copy">{h2}{paras(book.get("body") or "")}'
+                f'{self.cover_editions(book)}<div class="detail-copy">{h2}{paras(book.get("body") or "")}'
                 f'<dl class="book-data">{"".join(rows)}</dl>'
                 f'<div class="actions">{amazon}{editions}{sheet}{pub}</div></div></div>'
                 f'{self.book_promo(book)}'
