@@ -823,6 +823,20 @@
     </section>`;
   }
 
+  function asinOf(url) {
+    const m = String(url || "").match(/\/(?:dp|gp\/product)\/([A-Z0-9]{10})/i);
+    return m ? m[1].toUpperCase() : "";
+  }
+  function otherEditionLinks(book, content) {
+    const primary = asinOf(book && book.amazon);
+    return (content.purchases || []).filter((p) => {
+      if (!book || p.bookId !== book.id) return false;
+      if (String(p.name || "").toLowerCase() !== "amazon") return false;
+      const id = asinOf(p.href);
+      return id && id !== primary;
+    }).map((p) => `<a class="text-link" href="${esc(p.href)}" target="_blank" rel="noopener noreferrer">${esc(p.type || "Altra edizione")}<span class="arrow" aria-hidden="true">↗</span></a>`).join("");
+  }
+
   function renderBookPage(content, id) {
     const book = find(content.books, id) || content.books.find((b) => b.slug === id);
     if (!book || (!builderMode && !bookLive(book))) {
@@ -850,6 +864,7 @@
           </dl>
           <div class="actions">
             ${book.amazon ? `<a class="button" href="${esc(book.amazon)}" target="_blank" rel="noopener noreferrer">Acquista su Amazon<span class="arrow" aria-hidden="true">↗</span></a>` : ""}
+            ${otherEditionLinks(book, content)}
             ${book.sheetPdf ? `<a class="text-link" href="${asset(book.sheetPdf)}" download>Scarica la scheda<span class="arrow" aria-hidden="true">↓</span></a>` : ""}
             ${book.publisherUrl ? `<a class="text-link" href="${esc(book.publisherUrl)}" target="_blank" rel="noopener noreferrer">Dal sito dell’editore<span class="arrow" aria-hidden="true">↗</span></a>` : ""}
           </div>

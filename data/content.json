@@ -128,27 +128,31 @@
       "slug": "cinquantacinque-giorni",
       "number": "02",
       "title": "Cinquantacinque giorni",
-      "eyebrow": "Romanzo storico · Prossimamente",
-      "status": "upcoming",
-      "statusLabel": "Prossimamente",
+      "eyebrow": "Romanzo storico · 2026",
+      "status": "published",
+      "statusLabel": "Disponibile",
       "genre": "Romanzo storico",
       "summary": "Il caso Moro osservato da un margine: un compito scolastico, le carte del nonno e l’assenza di un fioraio in via Fani.",
       "intro": "Roma, 16 marzo 1978. Un ragazzo di sedici anni riceve a scuola un compito sui cinquantacinque giorni del sequestro Moro.",
-      "cover": "",
+      "cover": "assets/uploads/CINQUANTACINQUE-GIORNI.jpg",
       "coverNote": "",
       "heading": "Il sequestro Moro visto da chi “non c’entrava”",
       "body": "Roma, 16 marzo 1978. Un ragazzo di sedici anni riceve a scuola un compito sui cinquantacinque giorni del sequestro Moro. Non deve scrivere l’ennesima cronologia, ma partire da una persona, da un luogo o da un particolare apparentemente secondario.\n\nLuca comincia così a lavorare sulle carte raccolte dal nonno Vittorio e incontra la vicenda di Antonio Spiriticchio, venditore ambulante di fiori abitualmente presente tra via Stresa e via Fani, ma assente quella mattina dopo il danneggiamento dei quattro pneumatici del proprio furgone.\n\nDa una circostanza realmente documentata nasce un romanzo che osserva il caso Moro da un margine, distinguendo ciò che sappiamo da ciò che possiamo soltanto immaginare.\n\nÈ una storia sulla memoria, sul caso, sulle conseguenze della Storia nelle vite comuni e sul rapporto tra una nuova generazione e uno degli avvenimenti più drammatici dell’Italia repubblicana.",
       "themes": "Caso Moro · Memoria civile · Vite comuni",
-      "publisher": "",
-      "year": "",
-      "pages": "",
-      "isbn": "",
+      "publisher": "Independently published",
+      "year": "2026",
+      "pages": "254",
+      "isbn": "979-8144107334",
       "language": "Italiano",
-      "amazon": "",
+      "amazon": "https://www.amazon.it/dp/B0HV2FLWGQ",
       "publisherUrl": "",
-      "featured": false,
-      "subtitle": "Il sequestro Moro visto da chi “non c’entrava”",
-      "upcomingOrder": 1
+      "featured": true,
+      "coverFocus": "center",
+      "shareImage": "",
+      "coverWidth": "1692",
+      "coverHeight": "2400",
+      "coverOrient": "portrait",
+      "subtitle": "Il sequestro Moro visto da chi “non c’entrava”"
     },
     {
       "id": "cento-nomi",
@@ -457,6 +461,20 @@
       "href": "https://www.amazon.it/dp/B0HJ8PW3Z1"
     },
     {
+      "id": "p-amazon-cinquantacinque-flessibile",
+      "bookId": "cinquantacinque-giorni",
+      "name": "Amazon",
+      "type": "Copertina flessibile",
+      "href": "https://www.amazon.it/dp/B0HV2FLWGQ"
+    },
+    {
+      "id": "p-amazon-cinquantacinque-rigida",
+      "bookId": "cinquantacinque-giorni",
+      "name": "Amazon",
+      "type": "Copertina rigida",
+      "href": "https://www.amazon.it/dp/B0HV2JQTMW"
+    },
+    {
       "id": "p-amazon-cento-nomi",
       "bookId": "cento-nomi",
       "name": "Amazon",
@@ -529,6 +547,15 @@
       "download": true
     },
     {
+      "id": "r-cover-cinquantacinque-giorni",
+      "group": "immagini",
+      "groupTitle": "Il libro in immagine.",
+      "title": "Copertina di Cinquantacinque giorni",
+      "description": "Copertina dell’edizione 2026.\nJPG · 1692 × 2400 px",
+      "href": "assets/uploads/CINQUANTACINQUE-GIORNI.jpg",
+      "download": true
+    },
+    {
       "id": "r-promo-cento-nomi",
       "group": "immagini",
       "groupTitle": "Il libro in immagine.",
@@ -544,7 +571,7 @@
       "slug": "",
       "title": "Home",
       "seoTitle": "Romanzi, storia e memoria | Erasmo Stasolla",
-      "seoDescription": "Cento nomi su ANSA nazionale. I romanzi di Erasmo Stasolla e i prossimi progetti editoriali: storia, memoria e le domande che restano aperte.",
+            "seoDescription": "Cinquantacinque giorni è disponibile. Cento nomi su ANSA nazionale. I romanzi di Erasmo Stasolla e i prossimi progetti editoriali.",
       "inNav": false,
       "locked": true,
       "sections": [
@@ -562,6 +589,15 @@
             "linkHref": "autore/",
             "barLeft": "STORIA, PERSONE, TERRITORI.",
             "barRight": "SCOPRI LE OPERE ↓"
+          }
+        },
+        {
+          "id": "s-feat-cinquantacinque",
+          "type": "featuredBook",
+          "visible": true,
+          "data": {
+            "bookId": "cinquantacinque-giorni",
+            "eyebrow": "02 / Disponibile"
           }
         },
         {
@@ -662,7 +698,7 @@
       "slug": "romanzi",
       "title": "Romanzi",
       "seoTitle": "I romanzi e i prossimi progetti | Erasmo Stasolla",
-      "seoDescription": "I libri di Erasmo Stasolla: Cento nomi, Peppino e Verità sepolte. In arrivo nei prossimi dodici mesi Cinquantacinque giorni, Sogni oltre il velo, La pietra e la polvere, La frequenza del vento, Briganti delle Gravine e Amunì.",
+      "seoDescription": "I libri di Erasmo Stasolla: Cinquantacinque giorni, Cento nomi, Peppino e Verità sepolte. In arrivo nei prossimi dodici mesi Sogni oltre il velo, La pietra e la polvere, La frequenza del vento, Briganti delle Gravine e Amunì.",
       "inNav": true,
       "locked": true,
       "sections": [
@@ -681,6 +717,16 @@
           "type": "bio",
           "visible": true,
           "data": {}
+        },
+        {
+          "id": "s-r-feat-cinquantacinque",
+          "type": "featuredBook",
+          "visible": true,
+          "data": {
+            "bookId": "cinquantacinque-giorni",
+            "eyebrow": "Disponibile · 2026",
+            "catalog": true
+          }
         },
         {
           "id": "s-r-feat-cento-nomi",
@@ -737,7 +783,7 @@
             "title": "Prossimi progetti\neditoriali.",
             "subtitle": "Le nuove storie di Erasmo Stasolla in arrivo nei prossimi dodici mesi.",
             "intro": "Storie diverse per epoca, ambientazione e genere, unite da un filo comune: l’uomo davanti alla memoria, alla Storia, al dolore, alla fede e alle domande che non sempre trovano una risposta semplice.",
-            "closing": "Il caso Moro osservato da un margine. Il mistero della vita oltre la morte. Le domande della fede. La memoria di chi visse accanto a Peppino Impastato. Le tracce del brigantaggio custodite nelle gravine. La scomparsa di Mauro De Mauro.\n\nStorie differenti, attraversate dalla stessa necessità: raccontare la grande Storia attraverso le vite degli uomini e lasciare spazio alle domande quando una risposta certa non esiste.",
+            "closing": "Il mistero della vita oltre la morte. Le domande della fede. La memoria di chi visse accanto a Peppino Impastato. Le tracce del brigantaggio custodite nelle gravine. La scomparsa di Mauro De Mauro.\n\nStorie differenti, attraversate dalla stessa necessità: raccontare la grande Storia attraverso le vite degli uomini e lasciare spazio alle domande quando una risposta certa non esiste.",
             "image": "assets/uploads/presentazione-verita-sepolte.jpg",
             "imageAlt": "Presentazione di Verità sepolte",
             "imageSide": "top",
@@ -776,7 +822,7 @@
             "image": "assets/erasmo-stasolla-portrait.jpg",
             "caption": "Ritratto dell’autore · Dal catalogo Giacovelli Editore",
             "lead": "La memoria di un Paese passa anche dalle storie delle persone.",
-            "body": "Nato a Palagianello nel 1970, Erasmo Stasolla affianca alla sua esperienza nella Polizia Penitenziaria l’impegno nel volontariato e la passione per la scrittura. La storia italiana, la cronaca e la Terra delle Gravine sono fra le radici del suo lavoro narrativo.\n\nNel 2025 pubblica con Giacovelli Editore il suo primo romanzo, *Verità sepolte*, al quale ANSA dedica un approfondimento. Nel 2026 escono *Peppino* e *Cento nomi*: memorie familiari e anni di piombo, sempre tra fatti documentati e invenzione narrativa.",
+            "body": "Nato a Palagianello nel 1970, Erasmo Stasolla affianca alla sua esperienza nella Polizia Penitenziaria l’impegno nel volontariato e la passione per la scrittura. La storia italiana, la cronaca e la Terra delle Gravine sono fra le radici del suo lavoro narrativo.\n\nNel 2025 pubblica con Giacovelli Editore il suo primo romanzo, *Verità sepolte*, al quale ANSA dedica un approfondimento. Nel 2026 escono *Peppino*, *Cento nomi* e *Cinquantacinque giorni*: memorie familiari, anni di piombo e il caso Moro, sempre tra fatti documentati e invenzione narrativa.",
             "heading": "Scrivere per tenere aperte le domande.",
             "body2": "Nei suoi progetti convivono la ricerca documentaria e l’invenzione, i misteri nazionali e le memorie familiari. La distinzione fra fatti e finzione accompagna il lavoro sulle storie ispirate a vicende reali.\n\nUna particolare attenzione va ai giovani lettori: raccontare il passato significa anche rendere comprensibili persone, luoghi ed eventi che non tutti conoscono. Il territorio entra nei romanzi attraverso la vita dei personaggi, i ricordi e le relazioni.",
             "buttonLabel": "Esplora i romanzi",
@@ -840,6 +886,11 @@
             "caption": "Ritratti, copertine e luoghi delle presentazioni.",
             "layout": "film",
             "items": [
+              {
+                "src": "assets/uploads/CINQUANTACINQUE-GIORNI.jpg",
+                "alt": "Copertina di Cinquantacinque giorni",
+                "caption": "Cinquantacinque giorni"
+              },
               {
                 "src": "assets/uploads/cento-nomi-promo.jpg",
                 "alt": "Erasmo Stasolla con Cento nomi",
@@ -919,7 +970,7 @@
       "slug": "acquista",
       "title": "Acquista",
       "seoTitle": "Dove acquistare i libri | Erasmo Stasolla",
-      "seoDescription": "Trova Cento nomi, Peppino e Verità sepolte su Amazon. Collegamenti diretti alle schede dei libri.",
+      "seoDescription": "Trova Cinquantacinque giorni, Cento nomi, Peppino e Verità sepolte su Amazon. Collegamenti diretti alle schede dei libri.",
       "inNav": true,
       "locked": true,
       "sections": [
@@ -931,6 +982,15 @@
             "eyebrow": "Dove trovare i libri",
             "title": "La prossima pagina\ncomincia qui.",
             "subtitle": "I collegamenti alle librerie e agli editori delle opere pubblicate."
+          }
+        },
+        {
+          "id": "s-q-buy-cinquantacinque",
+          "type": "purchases",
+          "visible": true,
+          "data": {
+            "bookId": "cinquantacinque-giorni",
+            "note": "Copertina flessibile: 254 pagine, ISBN 979-8144107334. Copertina rigida: 256 pagine, ISBN 979-8144100755. Prezzi e disponibilità sono indicati su Amazon."
           }
         },
         {
@@ -1132,7 +1192,7 @@
           "visible": true,
           "data": {
             "title": "Copertina e ritratto",
-            "body": "La copertina di *Verità sepolte* e il ritratto di Erasmo Stasolla provengono dal catalogo ufficiale di Giacovelli Editore. La fotografia promozionale di *Cento nomi* è dell’autore. Restano di pertinenza dei rispettivi titolari.",
+            "body": "La copertina di *Verità sepolte* e il ritratto di Erasmo Stasolla provengono dal catalogo ufficiale di Giacovelli Editore. La fotografia promozionale di *Cento nomi* e la copertina di *Cinquantacinque giorni* sono dell’autore. Restano di pertinenza dei rispettivi titolari.",
             "linkLabel": "Scheda del libro",
             "linkHref": "https://www.giacovellieditore.com/product/verita-sepolte/",
             "link2Label": "Pagina dell’autore",

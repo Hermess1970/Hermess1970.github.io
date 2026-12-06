@@ -860,6 +860,28 @@ class PublicRenderer:
             "</section>"
         )
 
+    def asin_of(self, url: str) -> str:
+        match = re.search(r"/(?:dp|gp/product)/([A-Z0-9]{10})", str(url or ""), re.I)
+        return match.group(1).upper() if match else ""
+
+    def other_edition_links(self, book: dict) -> str:
+        primary = self.asin_of(book.get("amazon"))
+        parts = []
+        for item in self.content.get("purchases") or []:
+            if item.get("bookId") != book.get("id"):
+                continue
+            if str(item.get("name") or "").lower() != "amazon":
+                continue
+            asin = self.asin_of(item.get("href"))
+            if not asin or asin == primary:
+                continue
+            label = item.get("type") or "Altra edizione"
+            parts.append(
+                f'<a class="text-link" href="{esc(item.get("href"))}" target="_blank" rel="noopener noreferrer">'
+                f'{esc(label)}<span class="arrow" aria-hidden="true">↗</span></a>'
+            )
+        return "".join(parts)
+
     def render_book(self, book_id: str) -> str:
         book = find(self.content.get("books"), book_id)
         if not book:
@@ -898,6 +920,7 @@ class PublicRenderer:
                 f'Acquista su Amazon<span class="arrow" aria-hidden="true">↗</span></a>'
                 if book.get("amazon") else ""
             )
+            editions = self.other_edition_links(book)
             sheet = (
                 f'<a class="text-link" href="{self.asset(book.get("sheetPdf"))}" download>'
                 f'Scarica la scheda<span class="arrow" aria-hidden="true">↓</span></a>'
@@ -913,7 +936,7 @@ class PublicRenderer:
                 f'{heading}<div class="container"><div class="detail-grid">'
                 f'{self.cover_stage(book)}<div class="detail-copy">{h2}{paras(book.get("body") or "")}'
                 f'<dl class="book-data">{"".join(rows)}</dl>'
-                f'<div class="actions">{amazon}{sheet}{pub}</div></div></div>'
+                f'<div class="actions">{amazon}{editions}{sheet}{pub}</div></div></div>'
                 f'{self.book_promo(book)}'
                 f'<section class="subsection" style="padding-bottom:36px"><h2>Intorno al libro.</h2>'
                 f'<div class="actions">'
